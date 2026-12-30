@@ -1,41 +1,32 @@
-import Header from "@/components/header";
+import type { Metadata, Viewport } from "next";
+import { Hanken_Grotesk } from "next/font/google";
 import "./globals.css";
-import { Inter } from "next/font/google";
-import ActiveSectionContextProvider from "@/context/active-section-context";
-import Footer from "@/components/footer";
-import ThemeSwitch from "@/components/theme-switch";
-import ThemeContextProvider from "@/context/theme-context";
-import { Toaster } from "react-hot-toast";
-const inter = Inter({ subsets: ["latin"] });
 
-export const metadata = {
-  title: "Alfie Chen | Personal Portfolio",
-  description:
-    "Alfie is an aspiring front-end developer currently studying at UNSW.",
+const sans = Hanken_Grotesk({ subsets: ["latin"] });
+
+const description =
+  "Alfie Chen is a software engineer in Sydney who builds AI agents and the interfaces people use them through.";
+
+export const metadata: Metadata = {
+  metadataBase: new URL("https://www.alfiechen.dev"),
+  title: { default: "Alfie Chen", template: "%s, Alfie Chen" },
+  description,
+  openGraph: { title: "Alfie Chen", description, siteName: "Alfie Chen", type: "website" },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  return (
-    <html lang="en" className="!scroll-smooth">
-      <body
-        className={`${inter.className} bg-gray-50 text-gray-950 relative pt-28 sm:pt-36 dark:bg-gray-900 dark:text-gray-50 dark:text-opacity-90`}
-      >
-        <div className="bg-[#fbe2e3] absolute top-[-6rem] -z-10 right-[11rem] h-[31.25rem] w-[31.25rem] rounded-full blur-[10rem] sm:w-[68.75rem] dark:bg-[#946263]"></div>
-        <div className="bg-[#dbd7fb] absolute top-[-1rem] -z-10 left-[-35rem] h-[31.25rem] w-[50rem] rounded-full blur-[10rem] sm:w-[68.75rem] md:left-[-33rem] lg:left-[-28rem] xl:left-[-15rem] 2xl:left-[-5rem] dark:bg-[#676394]"></div>
+export const viewport: Viewport = { colorScheme: "light dark" };
 
-        <ThemeContextProvider>
-          <ActiveSectionContextProvider>
-            <Header />
-            {children}
-            <Footer />
-            <Toaster position="top-right" />
-            <ThemeSwitch />
-          </ActiveSectionContextProvider>
-        </ThemeContextProvider>
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html lang="en-AU" className={`${sans.className} antialiased`}>
+      <body className="text-[1.0625rem] leading-[1.6]">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-10 focus:bg-paper focus:px-3 focus:py-2"
+        >
+          Skip to content
+        </a>
+        {children}
       </body>
     </html>
   );

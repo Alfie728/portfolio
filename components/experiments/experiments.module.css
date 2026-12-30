@@ -1,0 +1,352 @@
+.stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 2rem 1rem 1rem;
+  background: radial-gradient(circle, var(--line) 1px, transparent 1.4px) 0 0 / 12px 12px;
+  border: 1px dashed var(--mark);
+  border-radius: 6px;
+  font-size: 0.875rem;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  align-self: stretch;
+  justify-content: center;
+}
+
+.button {
+  min-height: 2.25rem;
+  padding: 0 0.875rem;
+  border-radius: 6px;
+  color: var(--soft);
+  cursor: pointer;
+  transition: color 150ms ease, background-color 150ms ease, transform 140ms var(--ease-out-strong);
+}
+
+.button:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .button:hover {
+    color: var(--ink);
+    background: color-mix(in srgb, var(--ink) 6%, transparent);
+  }
+}
+
+.stillNote {
+  display: none;
+  color: var(--soft);
+}
+
+/* Orbit loader */
+.orbitScene {
+  position: relative;
+  width: 128px;
+  height: 128px;
+  perspective: 800px;
+  transform-style: preserve-3d;
+  transform: rotateZ(135deg);
+}
+
+.globe {
+  width: 100%;
+  height: 100%;
+}
+
+.fillStage {
+  fill: var(--stage);
+}
+
+.ring {
+  fill: var(--stage);
+  stroke: var(--mark);
+  stroke-width: 6;
+  stroke-dasharray: 2 0;
+  transform-origin: 64px 64px;
+  transition: stroke-dasharray 400ms var(--ease-out-strong);
+  animation: spin 1.5s linear infinite paused;
+}
+
+.core {
+  fill: var(--ink);
+  transform-origin: 64px 64px;
+  transition: transform 900ms var(--ease-out-strong), opacity 300ms ease;
+}
+
+.orbitScene[data-playing="true"] .ring {
+  stroke-dasharray: 2 4.09;
+  animation-play-state: running;
+}
+
+.orbitScene[data-playing="true"] .core {
+  transform: scale(0.5);
+  opacity: 0;
+}
+
+.ball {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+}
+
+.ball span {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.ballEdge {
+  inset: -16px;
+  background: var(--stage);
+  transform: translateZ(-2px);
+}
+
+.ballFill {
+  inset: -12px;
+  background: var(--accent);
+}
+
+.ballHole {
+  inset: -7px;
+  background: var(--stage);
+  opacity: 0;
+  transform: translateZ(2px) scale(0.5);
+  transition: transform 600ms var(--ease-out-strong), opacity 200ms ease;
+}
+
+.orbitScene[data-playing="true"] .ballHole {
+  opacity: 1;
+  transform: translateZ(2px);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Dashed lines */
+.lines {
+  width: 100%;
+  max-width: 34rem;
+}
+
+.lines path {
+  fill: none;
+  stroke-width: 0.75;
+  stroke-linecap: round;
+  stroke-dasharray: 3 3;
+}
+
+.dash,
+.dashStrong,
+.dashGlow {
+  animation: crawl var(--dash-time) linear infinite var(--direction);
+}
+
+.dash {
+  stroke: var(--line);
+}
+
+.dashStrong {
+  stroke: var(--mark);
+}
+
+.dashGlow {
+  stroke: var(--accent);
+}
+
+.lines .glowWindow {
+  stroke: #fff;
+  stroke-width: 3;
+  stroke-linecap: butt;
+  stroke-dasharray: 20 1300;
+  stroke-dashoffset: 21;
+  animation: glow var(--glow-time) linear var(--delay) infinite var(--direction);
+}
+
+.lines[data-paused="true"] path {
+  animation-play-state: paused;
+}
+
+.card {
+  fill: var(--paper);
+  stroke: var(--line);
+  stroke-width: 0.75;
+}
+
+.cardShape {
+  fill: var(--ink);
+}
+
+@keyframes crawl {
+  to {
+    stroke-dashoffset: -6;
+  }
+}
+
+@keyframes glow {
+  from {
+    stroke-dashoffset: 21;
+  }
+  to {
+    stroke-dashoffset: calc(-1px * (var(--length) + 20));
+  }
+}
+
+/* Table of contents */
+.toc {
+  position: relative;
+  flex: none;
+  font-size: 0.875rem;
+}
+
+.toc a {
+  display: flex;
+  align-items: center;
+  height: 32px;
+  white-space: nowrap;
+  color: var(--soft);
+  transition: color 150ms ease;
+}
+
+.toc a[aria-current],
+.toc a:hover {
+  color: var(--ink);
+}
+
+.tocPath {
+  position: absolute;
+  top: 0;
+  left: 0;
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.tocTrack {
+  stroke: var(--line);
+}
+
+.tocProgress {
+  stroke: var(--mark);
+  transition: stroke-dashoffset 450ms var(--ease-out-strong);
+}
+
+.tocDot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  offset-rotate: 0deg;
+  transition: offset-distance 450ms var(--ease-out-strong);
+  pointer-events: none;
+}
+
+.tocStage {
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 1rem;
+  padding: 1.5rem 1.25rem;
+}
+
+.tocDoc {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 10rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 0.5rem;
+  line-height: 1.5;
+}
+
+.tocDoc section {
+  padding-bottom: 1.5rem;
+}
+
+.tocDoc section:last-child {
+  min-height: 9rem;
+  padding-bottom: 0;
+}
+
+.tocDoc h4 {
+  font-weight: 600;
+}
+
+.tocDoc p {
+  color: var(--soft);
+}
+
+@media (min-width: 40rem) {
+  .tocStage {
+    gap: 2.5rem;
+    padding: 1.75rem 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring,
+  .dash,
+  .dashStrong,
+  .dashGlow,
+  .lines .glowWindow {
+    animation: none;
+  }
+
+  .lines .glowWindow {
+    stroke-dashoffset: -60;
+  }
+
+  .motionOnly {
+    display: none;
+  }
+
+  .stillNote {
+    display: inline;
+    padding: 0.5rem;
+  }
+
+  .core,
+  .ballHole {
+    transition: opacity 200ms ease;
+  }
+
+  .button {
+    transition: color 150ms ease;
+  }
+
+  .button:active {
+    transform: none;
+  }
+
+  .orbitScene[data-playing="true"] .ball {
+    animation: pulse 1.6s ease-in-out infinite alternate;
+  }
+
+  .tocProgress,
+  .tocDot {
+    transition: none;
+  }
+}
+
+@keyframes pulse {
+  to {
+    opacity: 0.45;
+  }
+}
