@@ -135,13 +135,13 @@ export default function Home() {
           <GrainArt />
           <Rule />
           <h1 className="mt-12 text-[1.75rem] leading-[1.3] font-medium tracking-[-0.018em] text-balance sm:text-[2.125rem] sm:leading-tight">
-            Alfie Chen is a software engineer in Sydney who builds AI agents and the interfaces
-            people use them through.
+            I’m Alfie. I love building agents and interfaces that are intuitive to use, and
+            tinkering with motion design in my free time.
           </h1>
           <p className="mt-6 text-soft">
-            At Lyra Technologies I work directly with clients in healthcare and recruiting, on
-            everything from tools, prompts and evals to design system components. I care about how
-            things feel, not just how they work.
+            I’m a software engineer at Lyra Technologies in Sydney. I work directly with clients in
+            healthcare and recruiting, on everything from tools, prompts and evals to design system
+            components.
           </p>
           <p className="mt-5 flex flex-wrap gap-x-6 gap-y-1">
             <a className="link" href={`mailto:${links.email}`}>Email</a>

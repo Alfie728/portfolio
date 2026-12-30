@@ -89,13 +89,6 @@ const marks: Record<string, ReactNode> = {
       <circle cx="38" cy="12" r="1.75" className="fill-accent stroke-none" />
     </>
   ),
-  insights: (
-    <>
-      <path d="M6 42H42" />
-      <path d="M10 42V30M19 42V22M28 42V26M37 42V12" />
-      <circle cx="37" cy="8" r="2.5" className="fill-accent stroke-none" />
-    </>
-  ),
   "landing-pages": (
     <>
       <rect x="6" y="6" width="36" height="36" />

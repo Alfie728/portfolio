@@ -5,7 +5,7 @@ import "./globals.css";
 const sans = Hanken_Grotesk({ subsets: ["latin"] });
 
 const description =
-  "Alfie Chen is a software engineer in Sydney who builds AI agents and the interfaces people use them through.";
+  "I’m Alfie, a software engineer in Sydney. I love building agents and interfaces that are intuitive to use, and tinkering with motion design.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.alfiechen.dev"),

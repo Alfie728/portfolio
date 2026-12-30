@@ -51,16 +51,15 @@ export const interfaces: Work[] = [
     links: [{ label: "Read how I replaced them", href: "/accordion" }],
   },
   {
-    id: "insights",
-    short: "Insights panel",
-    title: "A hiring insights panel",
-    body: "I designed this one in code and piloted it with the product manager and their team. After their feedback I simplified the charts and took out a section they found confusing.",
-  },
-  {
     id: "landing-pages",
     short: "Landing pages",
     title: "Three client landing pages",
-    body: "One site’s WebGL hero ran at half the display’s refresh rate. Rendering it at 55% scale with 40% fewer shader steps brought it up to the full 60 or 120 frames a second.",
+    body: "One site’s WebGL hero ran at half the display’s refresh rate. Rendering it at 55% scale with 40% fewer shader steps brought it up to the full 60 or 120 frames a second. These are copies, with the clients’ names, words and pictures replaced by invented ones.",
+    links: [
+      { label: "Ocean lab (WebGL hero)", href: "/demos/tidelark" },
+      { label: "Sports archive", href: "/demos/touchreel" },
+      { label: "Work guides", href: "/demos/stepfolio" },
+    ],
   },
   {
     id: "career-canvas",
