@@ -72,9 +72,10 @@ export default function AccordionStory() {
             marketplace’s web app and Chrome extension with one shared component.
           </p>
           <p>
-            Coding agents did most of the searching, editing and screenshots. I worked on the API,
-            on what each screen had to keep doing, and on the visual differences in what the agents
-            produced.
+            They looked alike, but some loaded data when opened, some had buttons in the header, and
+            some held half-typed settings. The hard part was finding one API that suited them all.
+            Coding agents did most of the searching, editing and screenshots. I designed the API,
+            decided what each screen had to keep doing, and reviewed the results.
           </p>
         </div>
         <Rule />
@@ -95,7 +96,9 @@ export default function AccordionStory() {
           </p>
           <p>
             The hardest ones to call had buttons in the header or other components nested inside.
-            The list also wasn’t complete: at least six files I ended up moving weren’t on it.
+            The hardest ones to call had buttons in the header or other components nested inside.
+            The list wasn’t a full count, either. Some rows covered several accordions, and at least
+            six files I ended up moving weren’t on it. By the end I’d moved more than 60.
           </p>
         </Part>
 
@@ -170,15 +173,14 @@ export default function AccordionStory() {
             which I fixed in the component.
           </p>
           <p>
-            There was also an unstyled version, for screens that didn’t suit any of the three looks.
-            After the last round, the only thing still using it was its own test, so I deleted it.
+            There was also an unstyled version, for anything the three looks didn’t suit. By the end
+            only its own test used it, so I deleted it.
           </p>
           <p>
-            The select-and-expand rows are the part I left unfinished. My plan said to extend the API
-            if they kept needing the same workaround. They did: I swapped the two columns with the
-            same CSS override in three files of an internal tracker. I noticed, and shipped it that
-            way. In December a teammate added an option that puts the row’s content first, and listed
-            those screens among the ones it was for.
+            I left the select-and-expand rows unfinished. My plan said to extend the API if they kept
+            needing the same workaround, and three files of an internal tracker ended up with the
+            same CSS override. I noticed, and shipped it that way. In December a teammate added an
+            option for those rows.
           </p>
         </Part>
 
@@ -201,6 +203,13 @@ export default function AccordionStory() {
             warning. In November a teammate made it an error, after fixing the one thing it had
             wrongly flagged: a hook for the sidebar.
           </p>
+          <p>
+            A rule only works if people leave it on. I found no comments switching this one off, but
+            when I added it there were 79 switching off another rule, the one against restyling
+            shared components. Six of those were mine, from fitting the accordion into the
+            extension’s side panel. Next I’d try a scheduled agent that scans the codebase for those
+            comments and asks the code’s owners to clean them up.
+          </p>
         </Part>
 
         <Part title="Checking the screens">
@@ -217,7 +226,7 @@ export default function AccordionStory() {
             agent’s browser couldn’t load.
           </p>
           <p>
-            The tracker was the last and largest: 52 checks passed, and one error state couldn’t be
+            The tracker was the last, and the most heavily checked: 52 checks passed, and one error state couldn’t be
             triggered safely. On a narrow window, the first screenshots showed the whole page
             scrolling sideways. Each row had a title hidden for screen readers. It was positioned
             absolutely, at the far end of a wide table, so the table’s own scroll area didn’t contain

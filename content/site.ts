@@ -47,7 +47,7 @@ export const interfaces: Work[] = [
     id: "accordion",
     short: "Accordion",
     title: "Moving a web app onto one accordion",
-    body: "A search of a web app and its Chrome extension listed 48 places with a hand-built accordion. I designed one to replace them, moved the screens over in nine rounds with coding agents, and compared the results with the originals. There were no reported regressions.",
+    body: "A web app and its Chrome extension had more than 60 hand-built accordions. I designed one to replace them, moved the screens over in nine rounds with coding agents, and compared the results with the originals. There were no reported regressions.",
     links: [{ label: "Read how I did it", href: "/accordion" }],
   },
   {
