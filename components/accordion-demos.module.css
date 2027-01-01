@@ -1,0 +1,272 @@
+.demo {
+  margin-top: 2rem;
+  padding: 1rem;
+  border: 1px dashed var(--mark);
+  border-radius: 6px;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.demo figcaption {
+  margin-bottom: 1rem;
+  color: var(--soft);
+}
+
+.pair {
+  display: grid;
+  gap: 1.5rem 1rem;
+}
+
+.pair > *,
+.stack > * {
+  min-width: 0;
+}
+
+.label {
+  margin-bottom: 0.375rem;
+  color: var(--soft);
+}
+
+.status {
+  margin-top: 0.75rem;
+  min-height: 1.5em;
+  color: var(--soft);
+}
+
+.pair .status {
+  min-height: 3em;
+}
+
+/* One item: the toggle and its actions share a row, with the details below. */
+.item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.item + .item {
+  margin-top: 0.5rem;
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 5px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.actions {
+  padding-right: 0.5rem;
+}
+
+.chevron {
+  flex: none;
+  stroke: var(--soft);
+  transition: transform 200ms var(--ease-out-strong);
+}
+
+[aria-expanded="true"] > .chevron {
+  transform: rotate(180deg);
+}
+
+.details {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 220ms var(--ease-out-strong), visibility 220ms;
+}
+
+.details[data-open="true"] {
+  grid-template-rows: 1fr;
+  /* Not "visible", which would show an open section inside a closed one. */
+  visibility: inherit;
+}
+
+.clip {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.body {
+  padding: 0.25rem 0.75rem 0.875rem;
+  color: var(--soft);
+}
+
+.button {
+  min-height: 2rem;
+  padding: 0 0.625rem;
+  border: 1px solid var(--mark);
+  border-radius: 5px;
+  background: var(--paper);
+  color: var(--ink);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.select {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 5px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tick {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.125rem;
+  height: 1.125rem;
+  border: 1px solid var(--soft);
+  border-radius: 4px;
+}
+
+.tick svg {
+  stroke: var(--paper);
+  visibility: hidden;
+}
+
+[aria-pressed="true"] > .tick {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+[aria-pressed="true"] > .tick svg {
+  visibility: visible;
+}
+
+.iconToggle {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.outlined .select,
+.outlined .iconToggle {
+  outline: 1px dashed var(--accent);
+  outline-offset: -3px;
+}
+
+.outlined :focus-visible {
+  outline: 2px solid var(--accent);
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  color: var(--soft);
+  cursor: pointer;
+}
+
+.check input {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--accent);
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-block: 0.25rem;
+}
+
+.field input {
+  width: 5rem;
+  min-height: 2.25rem;
+  padding: 0 0.5rem;
+  border: 1px solid var(--mark);
+  border-radius: 5px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 1rem;
+}
+
+/* A stand-in for a whole page: absolutely positioned children are placed against it. */
+.page {
+  position: relative;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.75rem;
+}
+
+.scroller {
+  overflow-x: auto;
+  margin-top: 0.5rem;
+}
+
+.wide {
+  display: flex;
+  width: 60rem;
+  border-block: 1px solid var(--line);
+  padding-block: 0.625rem;
+  color: var(--soft);
+}
+
+.wide > span:not(:last-child) {
+  flex: 1;
+}
+
+.hiddenTitle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.code {
+  overflow-x: auto;
+  padding: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+
+@media (min-width: 40rem) {
+  .pair {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .toggle:hover,
+  .select:hover,
+  .iconToggle:hover,
+  .button:hover {
+    background: color-mix(in srgb, var(--ink) 6%, var(--paper));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chevron,
+  .details,
+  .button {
+    transition: none;
+  }
+}
